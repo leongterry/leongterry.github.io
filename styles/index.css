@@ -63,17 +63,36 @@
 }
 
 .cat-pic-container {
-  height: 226px;
   display: flex;
 }
 
 .cat-pic-container img {
   display: flex;
-  width: 230px;
+  width: 50%;
   margin-top: 0;
   margin: auto;
 }
 
 .cat-frame-container img {
   width: 100%;
+}
+
+#tab-compose .hidden-word {
+  color: #fff;
+}
+
+/* iOS Safari may ignore ::selection, so also reveal through normal styles. */
+#tab-compose .hidden-word.is-selected {
+  color: #245c2d;
+  background-color: #abe3b2;
+}
+
+#tab-compose .hidden-word::selection {
+  color: #fff;
+  background: #abe3b2;
+}
+
+#tab-compose .hidden-word {
+  -webkit-user-select: text;
+  user-select: text;
 }

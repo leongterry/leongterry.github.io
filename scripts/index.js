@@ -1,4 +1,25 @@
 $(function () {
+    const hiddenWord = document.querySelector('#tab-compose .hidden-word');
+    if (hiddenWord) {
+        document.addEventListener('selectionchange', function () {
+            const selection = window.getSelection();
+            let selected = false;
+            if (selection && !selection.isCollapsed) {
+                const wordRange = document.createRange();
+                wordRange.selectNodeContents(hiddenWord);
+                for (let i = 0; i < selection.rangeCount; i++) {
+                    const range = selection.getRangeAt(i);
+                    if (range.compareBoundaryPoints(Range.END_TO_START, wordRange) < 0 &&
+                        range.compareBoundaryPoints(Range.START_TO_END, wordRange) > 0) {
+                        selected = true;
+                        break;
+                    }
+                }
+            }
+            hiddenWord.classList.toggle('is-selected', selected);
+        });
+    }
+
     const video = document.getElementById('reels-video');
     if (!video) return;
     // Only try to play if paused — avoids unnecessary play() calls
